@@ -8,15 +8,15 @@
 </head>
 <body>
 <header style="font:14px system-ui;padding:12px 20px;border-bottom:1px solid #8885">Unofficial community reference · SDK-derived, not independently verified · <a href="./openapi.json">OpenAPI JSON</a> · <a href="https://github.com/luduvo-devhub/luduvo-api-reference">GitHub</a></header>
-<aside style="font:13px system-ui;padding:8px 20px">Live requests go directly to Luduvo and may change real data. Browser CORS restrictions apply. Use only authorized test credentials; do not enter production account tokens.</aside>
+<aside style="font:13px system-ui;padding:8px 20px">Browser API testing is disabled because the API does not permit the documentation origin through CORS. Use a local HTTP client instead.</aside>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
 <script>
 Scalar.createApiReference('#app', {
   url: './openapi.json',
   theme: 'default',
-  hideClientButton: false,
-  hideTestRequestButton: false,
+  hideClientButton: true,
+  hideTestRequestButton: true,
   persistAuth: false,
   telemetry: false,
   proxyUrl: ''

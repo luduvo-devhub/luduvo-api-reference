@@ -3,7 +3,7 @@
   "info": {
     "title": "Luduvo API Reference",
     "version": "2.0.0",
-    "description": "Unofficial, community-maintained reference. Derived from the linked SDK revision, not a live API audit. All operations are unverified unless explicitly noted. Authentication requirements outside account-specific operations and OAuth are not established. Respect platform permissions and privacy settings.",
+    "description": "Unofficial, community-maintained reference. Derived from the linked SDK revision, not a live API audit. All operations are unverified unless explicitly noted. Authentication requirements outside account-specific operations and OAuth are not established. Respect platform permissions and privacy settings.\n\n## Observed rate limits\nA response reported by a community contributor on 2026-12-09 included `X-Ratelimit-Limit: 60, 60;w=60`, `X-Ratelimit-Remaining: 59`, and `X-Request-Id`. This suggests a 60-request / 60-second policy for that request. The endpoint, quota scope, window algorithm, and applicability to other operations are not established. Respect HTTP 429 and Retry-After when provided. Request IDs can assist troubleshooting. Do not assume the observed quota is universal.",
     "contact": {
       "url": "https://github.com/luduvo-devhub/luduvo-api-reference/issues"
     }
@@ -3781,6 +3781,29 @@
       },
       "UnknownError": {
         "description": "Error response; body shape may vary."
+      }
+    },
+    "headers": {
+      "RateLimit": {
+        "description": "Observed policy header: 60, 60;w=60. Applicability and scope are not established.",
+        "schema": {
+          "type": "string"
+        },
+        "example": "60, 60;w=60"
+      },
+      "RateLimitRemaining": {
+        "description": "Remaining requests in the applicable quota, when supplied.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "example": 59
+      },
+      "RequestId": {
+        "description": "Opaque request identifier, when supplied.",
+        "schema": {
+          "type": "string"
+        }
       }
     }
   }

@@ -42,6 +42,14 @@ jobs:
         run: |
           for attempt in $(seq 1 12); do
             if gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' | grep -qE '^[0-9]+
+              echo 'Pages artifact is visible'
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'Pages artifact did not become visible' >&2
+          exit 1
+      - uses: actions/deploy-pages@v5
         id: deployment
 ; then
               echo 'Pages artifact is visible'

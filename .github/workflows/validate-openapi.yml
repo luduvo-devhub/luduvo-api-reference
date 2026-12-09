@@ -1,0 +1,41 @@
+name: Validate OpenAPI
+on:
+  push:
+    branches: [master]
+    paths: ['docs/openapi.json', '.github/workflows/validate-openapi.yml']
+  pull_request:
+    paths: ['docs/openapi.json', '.github/workflows/validate-openapi.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openapi-spec-validator==0.7.2
+      - run: openapi-spec-validator docs/openapi.json
+      - name: Verify provenance metadata
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import date
+          spec = json.load(open('docs/openapi.json'))
+          ids = set()
+          for path, operations in spec['paths'].items():
+              for method, op in operations.items():
+                  if method not in {'get','post','put','patch','delete','head','options','trace'}:
+                      continue
+                  assert op['operationId'] not in ids
+                  ids.add(op['operationId'])
+                  assert op['x-status'] in {'unverified','stable','experimental','deprecated'}
+                  assert op['x-source'].startswith('https://')
+                  verified = op['x-last-verified']
+                  if verified is not None:
+                      assert date.fromisoformat(verified) <= date.today()
+                  if op['x-status'] == 'stable':
+                      assert verified is not None
+          print(f'Validated {len(ids)} operations')
+          PY

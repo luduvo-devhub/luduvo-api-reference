@@ -1,0 +1,3787 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Luduvo API Reference",
+    "version": "2.0.0",
+    "description": "Unofficial, community-maintained reference. Derived from the linked SDK revision, not a live API audit. All operations are unverified unless explicitly noted. Authentication requirements outside account-specific operations and OAuth are not established. Respect platform permissions and privacy settings.",
+    "contact": {
+      "url": "https://github.com/luduvo-devhub/luduvo-api-reference/issues"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.luduvo.com"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Users"
+    },
+    {
+      "name": "Groups"
+    },
+    {
+      "name": "Places"
+    },
+    {
+      "name": "Marketplace"
+    },
+    {
+      "name": "Account"
+    },
+    {
+      "name": "Messaging"
+    },
+    {
+      "name": "Trades"
+    },
+    {
+      "name": "Site"
+    },
+    {
+      "name": "Authentication"
+    },
+    {
+      "name": "OAuth2"
+    }
+  ],
+  "paths": {
+    "/users/{user_id}/profile": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get user profile",
+        "operationId": "getUsersUserIdProfile",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/users/by-username/{username}/profile": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get profile by username",
+        "operationId": "getUsersByUsernameUsernameProfile",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/users": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Search users",
+        "operationId": "getUsers",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "users": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "users"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/users/{user_id}/presence": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get user presence",
+        "operationId": "getUsersUserIdPresence",
+        "description": "Source: [luduvo/classes/bases/baseuser.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Presence"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/users/presence": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get multiple user presences",
+        "operationId": "getUsersPresence",
+        "description": "ids is a comma-separated list of user IDs; omitted users are not necessarily offline.\n\nSource: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "presence": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Presence"
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "presence"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/users/{user_id}/groups": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "List user groups",
+        "operationId": "getUsersUserIdGroups",
+        "description": "Source: [luduvo/classes/bases/baseuser.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "groups": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "groups"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/users/{user_id}/usernames": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "List user usernames",
+        "operationId": "getUsersUserIdUsernames",
+        "description": "Source: [luduvo/classes/bases/baseuser.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/users/{user_id}/places": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "List user places",
+        "operationId": "getUsersUserIdPlaces",
+        "description": "Source: [luduvo/classes/bases/baseuser.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "places": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "places"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/users/{user_id}/inventory": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "List user inventory",
+        "operationId": "getUsersUserIdInventory",
+        "description": "Source: [luduvo/classes/bases/baseuser.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/users/{user_id}/friends": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "List user friends",
+        "operationId": "getUsersUserIdFriends",
+        "description": "Source: [luduvo/classes/bases/baseuser.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "friends": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "friends"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/users/{user_id}/avatar/full-body": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get avatar full-body URL",
+        "operationId": "getUsersUserIdAvatarFullBody",
+        "description": "Source: [luduvo/classes/bases/baseuser.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "3XX": {
+            "description": "Redirect to avatar asset; exact status not established.",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/users/{user_id}/avatar/headshot": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get avatar headshot URL",
+        "operationId": "getUsersUserIdAvatarHeadshot",
+        "description": "Source: [luduvo/classes/bases/baseuser.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/baseuser.py",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "3XX": {
+            "description": "Redirect to avatar asset; exact status not established.",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Get group",
+        "operationId": "getGroupsGroupId",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Group"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Search groups",
+        "operationId": "getGroups",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Group"
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "groups"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/bans": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "List group bans",
+        "operationId": "getGroupsGroupIdBans",
+        "description": "Appropriate group permissions may be required.\n\nSource: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "bans": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "bans"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/announcements": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "List group announcements",
+        "operationId": "getGroupsGroupIdAnnouncements",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "announcements": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "announcements"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/wall": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "List group wall",
+        "operationId": "getGroupsGroupIdWall",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "posts": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "posts"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Publish wall post",
+        "operationId": "postGroupsGroupIdWall",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "string"
+                  },
+                  "announcement": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "content"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/places": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "List group places",
+        "operationId": "getGroupsGroupIdPlaces",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "places": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "places"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/store": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "List group store",
+        "operationId": "getGroupsGroupIdStore",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/members": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "List group members",
+        "operationId": "getGroupsGroupIdMembers",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "members": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "members"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/funds": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "List group funds",
+        "operationId": "getGroupsGroupIdFunds",
+        "description": "Appropriate group permissions may be required.\n\nSource: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "entries": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "balance_earned": {
+                      "type": "integer"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/roles": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "List group roles",
+        "operationId": "getGroupsGroupIdRoles",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/transfer/pending": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Get pending group transfer",
+        "operationId": "getGroupsGroupIdTransferPending",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pending": {}
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/groups/{group_id}/metrics": {
+      "get": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Get group metrics",
+        "operationId": "getMeGroupsGroupIdMetrics",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/join": {
+      "post": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Join group",
+        "operationId": "postGroupsGroupIdJoin",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/leave": {
+      "post": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Leave group",
+        "operationId": "postGroupsGroupIdLeave",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/members/{user_id}/roles/{role_id}": {
+      "post": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Add member role",
+        "operationId": "postGroupsGroupIdMembersUserIdRolesRoleId",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Remove member role",
+        "operationId": "deleteGroupsGroupIdMembersUserIdRolesRoleId",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/kick/{user_id}": {
+      "post": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Kick member",
+        "operationId": "postGroupsGroupIdKickUserId",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/ban/{user_id}": {
+      "post": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Ban member",
+        "operationId": "postGroupsGroupIdBanUserId",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/groups/{group_id}/bans/{user_id}": {
+      "delete": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Unban member",
+        "operationId": "deleteGroupsGroupIdBansUserId",
+        "description": "Source: [luduvo/classes/bases/basegroup.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/classes/bases/basegroup.py",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/places/{place_id}": {
+      "get": {
+        "tags": [
+          "Places"
+        ],
+        "summary": "Get place",
+        "operationId": "getPlacesPlaceId",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "place_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Place"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/places": {
+      "get": {
+        "tags": [
+          "Places"
+        ],
+        "summary": "Search places",
+        "operationId": "getPlaces",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "places": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "places"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/places/discovery": {
+      "get": {
+        "tags": [
+          "Places"
+        ],
+        "summary": "Discover places",
+        "operationId": "getPlacesDiscovery",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "surface",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/store": {
+      "get": {
+        "tags": [
+          "Marketplace"
+        ],
+        "summary": "Search marketplace",
+        "operationId": "getStore",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "made_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/store/{item_id}": {
+      "get": {
+        "tags": [
+          "Marketplace"
+        ],
+        "summary": "Get marketplace item",
+        "operationId": "getStoreItemId",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/items/{item_id}/variants": {
+      "get": {
+        "tags": [
+          "Marketplace"
+        ],
+        "summary": "List item variants",
+        "operationId": "getItemsItemIdVariants",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "variants": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/store/categories": {
+      "get": {
+        "tags": [
+          "Marketplace"
+        ],
+        "summary": "List store categories",
+        "operationId": "getStoreCategories",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/profile": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Get current account profile",
+        "operationId": "getMeProfile",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/groups": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "List current account groups",
+        "operationId": "getMeGroups",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "groups": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "groups"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/inventory": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "List current account inventory",
+        "operationId": "getMeInventory",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/friends": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "List current account friends",
+        "operationId": "getMeFriends",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "friends": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "friends"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/friends/pending": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "List current account friends pending",
+        "operationId": "getMeFriendsPending",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "requests": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requests"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/ignores": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "List current account ignores",
+        "operationId": "getMeIgnores",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/recently-played": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "List current account recently-played",
+        "operationId": "getMeRecentlyPlayed",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "places": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "places"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/conversations": {
+      "get": {
+        "tags": [
+          "Messaging"
+        ],
+        "summary": "List current account conversations",
+        "operationId": "getMeConversations",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "conversations": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "conversations"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/trades/{kind}": {
+      "get": {
+        "tags": [
+          "Trades"
+        ],
+        "summary": "List current account trades {kind}",
+        "operationId": "getMeTradesKind",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "received",
+                "sent",
+                "history"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "trades": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "trades"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/balance": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Get balance",
+        "operationId": "getMeBalance",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "balance": {
+                      "type": "integer"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/outfits": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Get outfits",
+        "operationId": "getMeOutfits",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "outfits": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/trades/counts": {
+      "get": {
+        "tags": [
+          "Trades"
+        ],
+        "summary": "Get trades counts",
+        "operationId": "getMeTradesCounts",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/official-messages": {
+      "get": {
+        "tags": [
+          "Messaging"
+        ],
+        "summary": "Get official-messages",
+        "operationId": "getMeOfficialMessages",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/subscription": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Get subscription",
+        "operationId": "getMeSubscription",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/me/pending-payments": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "Get pending-payments",
+        "operationId": "getMePendingPayments",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pending": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/conversations/{conversation_id}/messages": {
+      "get": {
+        "tags": [
+          "Messaging"
+        ],
+        "summary": "Get conversation messages",
+        "operationId": "getConversationsConversationIdMessages",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "parameters": [
+          {
+            "name": "conversation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "SessionBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/site/banners": {
+      "get": {
+        "tags": [
+          "Site"
+        ],
+        "summary": "Get site banners",
+        "operationId": "getSiteBanners",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/site/promos": {
+      "get": {
+        "tags": [
+          "Site"
+        ],
+        "summary": "Get site promos",
+        "operationId": "getSitePromos",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/featured/events": {
+      "get": {
+        "tags": [
+          "Site"
+        ],
+        "summary": "Get featured events",
+        "operationId": "getFeaturedEvents",
+        "description": "Source: [luduvo/client.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/client.py",
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Refresh account session",
+        "operationId": "postAuthRefresh",
+        "description": "Use only authorized credentials. The SDK expects rotated refresh credentials.\n\nSource: [luduvo/utilities/requests.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/utilities/requests.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/utilities/requests.py",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refresh_token": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "refresh_token"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string"
+                    },
+                    "refresh_token": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "token",
+                    "refresh_token"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/oauth/authorize": {
+      "get": {
+        "tags": [
+          "OAuth2"
+        ],
+        "summary": "Start authorization code flow",
+        "operationId": "getOauthAuthorize",
+        "description": "Browser navigation, not a background API call. SDK reports smoke testing of the flow, but no independently verified date is available. The SDK requests the identify scope by default.\n\nSource: [luduvo/oauth2.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/oauth2.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/oauth2.py",
+        "parameters": [
+          {
+            "name": "client_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "redirect_uri",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "response_type",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "code"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code_challenge",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code_challenge_method",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "S256"
+            }
+          }
+        ],
+        "responses": {
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "3XX": {
+            "description": "Authorization flow redirect, if applicable; exact status not established.",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/oauth/token": {
+      "post": {
+        "tags": [
+          "OAuth2"
+        ],
+        "summary": "Exchange authorization code",
+        "operationId": "postOauthToken",
+        "description": "SDK sends JSON. Do not expose client secrets in browser applications.\n\nSource: [luduvo/oauth2.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/oauth2.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/oauth2.py",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "grant_type": {
+                    "const": "authorization_code"
+                  },
+                  "client_id": {
+                    "type": "string"
+                  },
+                  "redirect_uri": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "code_verifier": {
+                    "type": "string"
+                  },
+                  "client_secret": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "grant_type",
+                  "client_id",
+                  "redirect_uri",
+                  "code",
+                  "code_verifier"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string"
+                    },
+                    "token_type": {
+                      "type": "string"
+                    },
+                    "expires_in": {
+                      "type": "integer"
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "refresh_token": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access_token"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    },
+    "/oauth/userinfo": {
+      "get": {
+        "tags": [
+          "OAuth2"
+        ],
+        "summary": "Get authorized OAuth identity",
+        "operationId": "getOauthUserinfo",
+        "description": "Source: [luduvo/oauth2.py](https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/oauth2.py). Not independently live-verified.",
+        "x-status": "unverified",
+        "x-last-verified": null,
+        "x-source": "https://github.com/StarryDevelopment/luduvo.py/tree/d19e1eb1920e11c76d8ac4b2f8e6f4a1cc8ee3fc/luduvo/oauth2.py",
+        "security": [
+          {
+            "OAuthBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response shape inferred from SDK usage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    },
+                    "sub": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "type": "string"
+                    },
+                    "display_name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "avatar_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "created_at": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "sub",
+                    "username"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "default": {
+            "$ref": "#/components/responses/UnknownError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "SessionBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Authorized account session token; not interchangeable with OAuth access tokens."
+      },
+      "OAuthBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "OAuth access token obtained through the authorization-code flow."
+      }
+    },
+    "schemas": {
+      "User": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer"
+          },
+          "username": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bio": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "equipped_items": {
+            "type": "array",
+            "items": {}
+          },
+          "badges": {
+            "type": "array",
+            "items": {}
+          },
+          "friend_count": {
+            "type": "integer"
+          },
+          "place_count": {
+            "type": "integer"
+          },
+          "item_count": {
+            "type": "integer"
+          },
+          "member_since": {},
+          "last_active": {}
+        },
+        "required": [
+          "user_id",
+          "username"
+        ],
+        "additionalProperties": true
+      },
+      "Group": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "owner_id": {
+            "type": "integer"
+          },
+          "owner_username": {
+            "type": "string"
+          },
+          "member_count": {
+            "type": "integer"
+          },
+          "icon_url": {
+            "type": "string"
+          },
+          "access": {}
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": true
+      },
+      "Place": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "owner_id": {
+            "type": "integer"
+          },
+          "owner_username": {
+            "type": "string"
+          },
+          "max_players": {
+            "type": "integer"
+          },
+          "visit_count": {
+            "type": "integer"
+          },
+          "active_players": {
+            "type": "integer"
+          },
+          "thumbs_up": {
+            "type": "integer"
+          },
+          "thumbs_down": {
+            "type": "integer"
+          },
+          "thumbnail_url": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "additionalProperties": true
+      },
+      "Presence": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "integer"
+          },
+          "state": {},
+          "online": {
+            "type": "boolean"
+          },
+          "joinable": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "errors": {}
+        },
+        "additionalProperties": true
+      }
+    },
+    "responses": {
+      "RateLimited": {
+        "description": "Rate limited; exact quotas not established.",
+        "headers": {
+          "Retry-After": {
+            "description": "Delay in seconds or HTTP date, when supplied.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "UnknownError": {
+        "description": "Error response; body shape may vary."
+      }
+    }
+  }
+}

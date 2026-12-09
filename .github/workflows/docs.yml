@@ -1,27 +1,37 @@
 name: Documentation
 on:
   push:
-    branches:
-      - master
-      - main
+    branches: [master, main]
+    paths:
+      - 'docs/index.html'
+      - 'docs/openapi.json'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   deploy:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - uses: actions/configure-pages@v6
       - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v6
       - uses: actions/setup-python@v6
         with:
-          python-version: 3.x
-      - run: pip install zensical
-      - run: zensical build --clean
+          python-version: '3.12'
+      - run: python -m pip install openapi-spec-validator==0.7.2
+      - run: openapi-spec-validator docs/openapi.json
+      - name: Prepare static site
+        run: |
+          mkdir -p site
+          cp docs/index.html docs/openapi.json site/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
